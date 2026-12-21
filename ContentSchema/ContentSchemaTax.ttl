@@ -1,24 +1,31 @@
-@prefix : <https://gov.uk/ontology/ContentSchemaTax#> .
+@prefix : <https://ontology.gov.uk/ContentSchemaTax#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix gds: <https://gov.uk/gds:> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix gds1: <https://gov.uk/IA/gds:> .
-@prefix gds2: <https://gov.uk/ontology/gds:> .
+@prefix gds1: <https://ontology.gov.uk/IA/gds:> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix Ontologygds: <https://gov.uk/ontologygds:> .
-@base <https://gov.uk/ontology/ContentSchemaTax#> .
+@prefix terms: <http://purl.org/dc/terms/> .
+@prefix Ontologygds: <https://ontology.gov.uk/gds:> .
+@base <https://ontology.gov.uk/ContentSchemaTax#> .
 
-<https://gov.uk/ontology/ContentSchemaTax> rdf:type owl:Ontology ;
-                                            owl:versionIRI <https://gov.uk/ontology/ContentSchemaTax> ;
-                                            owl:imports <https://gov.uk/ontology/Core> .
+<https://ontology.gov.uk/ContentSchemaTax> rdf:type owl:Ontology ;
+                                            owl:versionIRI <https://ontology.gov.uk/ContentSchemaTax> ;
+                                            owl:imports <https://ontology.gov.uk/Core> .
 
 #################################################################
 #    Annotation properties
 #################################################################
+
+###  http://purl.org/dc/elements/1.1/creator
+dc:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/date
+dc:date rdf:type owl:AnnotationProperty .
+
 
 ###  http://www.w3.org/2002/07/owl#maxQualifiedCardinality
 owl:maxQualifiedCardinality rdf:type owl:AnnotationProperty .
@@ -29,92 +36,163 @@ owl:minQualifiedCardinality rdf:type owl:AnnotationProperty .
 
 
 #################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#inScheme
+skos:inScheme rdf:type owl:ObjectProperty .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#hasLeadOrganisationType
+:hasLeadOrganisationType rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#hasTaxType
+:hasTaxType rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf owl:topObjectProperty ;
+            rdfs:domain <https://ontology.gov.uk/ContentSchemaTax#4_TaxType> ;
+            rdfs:range <https://ontology.gov.uk/ContentSchemaTax#4_TaxType> .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://ontology.gov.uk#hasDatatype
+<https://ontology.gov.uk#hasDatatype> rdf:type owl:DatatypeProperty .
+
+
+#################################################################
 #    Classes
 #################################################################
 
-###  https://gov.uk/ontology#ContentSchema
-<https://gov.uk/ontology#ContentSchema> rdf:type owl:Class ;
+###  http://www.w3.org/2004/02/skos/core#Concept
+skos:Concept rdf:type owl:Class .
+
+
+###  https://ontology.gov.uk#ContentSchema
+<https://ontology.gov.uk#ContentSchema> rdf:type owl:Class ;
                                         rdfs:label "Content Block"@en-gb .
 
 
-###  https://gov.uk/ontology/ContentSchemaTax#Abbreviation
-:Abbreviation rdf:type owl:Class ;
-              rdfs:subClassOf :Tax ,
-                              [ rdf:type owl:Restriction ;
-                                owl:onProperty <https://gov.uk/ontology#hasDatatype> ;
-                                owl:allValuesFrom xsd:string
-                              ] ;
-              rdfs:label "Abbreviation"@en-gb .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#Description
-:Description rdf:type owl:Class ;
-             rdfs:subClassOf :Tax ;
-             rdfs:label "Description"@en-gb .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#InstructionToPublishers
-:InstructionToPublishers rdf:type owl:Class ;
-                         rdfs:subClassOf :Tax ;
-                         rdfs:label "Instructions to publishers"@en-gb .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#LeadOrganisation
-:LeadOrganisation rdf:type owl:Class ;
-                  rdfs:subClassOf :Tax ;
-                  rdfs:label "Lead Organisation"@en-gb .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#Note
-:Note rdf:type owl:Class ;
-      rdfs:subClassOf :Tax ;
-      rdfs:label "Note"@en-gb .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#Part1
+###  https://ontology.gov.uk/ContentSchemaTax#Part1
 :Part1 rdf:type owl:Class ;
-       rdfs:subClassOf :InstructionToPublishers ;
+       rdfs:subClassOf <https://ontology.gov.uk/ContentSchemaTax#7_InstructionToPublishers> ;
        owl:disjointWith :Part2 .
 
 
-###  https://gov.uk/ontology/ContentSchemaTax#Part2
+###  https://ontology.gov.uk/ContentSchemaTax#Part2
 :Part2 rdf:type owl:Class ;
-       rdfs:subClassOf :InstructionToPublishers .
+       rdfs:subClassOf <https://ontology.gov.uk/ContentSchemaTax#7_InstructionToPublishers> .
 
 
-###  https://gov.uk/ontology/ContentSchemaTax#Part3
-:Part3 rdf:type owl:Class ;
-       rdfs:subClassOf :Note .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#Part3a
-:Part3a rdf:type owl:Class ;
-        rdfs:subClassOf :Part3 .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#Synonym
-:Synonym rdf:type owl:Class ;
-         rdfs:subClassOf :Tax ;
-         rdfs:label "Synonym"@en-gb .
-
-
-###  https://gov.uk/ontology/ContentSchemaTax#Tax
+###  https://ontology.gov.uk/ContentSchemaTax#Tax
 :Tax rdf:type owl:Class ;
-     rdfs:subClassOf <https://gov.uk/ontology#ContentSchema> ;
+     rdfs:subClassOf <https://ontology.gov.uk#ContentSchema> ;
      dc:creator "Marc Stephenson" ;
      dc:date "2025-12-15T10:16:57Z"^^xsd:dateTime ;
      rdfs:label "Tax Content Block"@en-gb .
 
 
-###  https://gov.uk/ontology/ContentSchemaTax#TaxName
-:TaxName rdf:type owl:Class ;
-         rdfs:subClassOf :Tax ;
-         rdfs:label "Tax Name"@en-gb .
+###  https://ontology.gov.uk/ContentSchemaTax#1_TaxName
+<https://ontology.gov.uk/ContentSchemaTax#1_TaxName> rdf:type owl:Class ;
+                                                     rdfs:subClassOf :Tax ;
+                                                     rdfs:label "Tax Name"@en-gb .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#2_Abbreviation
+<https://ontology.gov.uk/ContentSchemaTax#2_Abbreviation> rdf:type owl:Class ;
+                                                          rdfs:subClassOf :Tax ,
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty <https://ontology.gov.uk#hasDatatype> ;
+                                                                            owl:allValuesFrom xsd:string
+                                                                          ] ;
+                                                          rdfs:label "Abbreviation"@en-gb .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#3_Synonym
+<https://ontology.gov.uk/ContentSchemaTax#3_Synonym> rdf:type owl:Class ;
+                                                     rdfs:subClassOf :Tax ;
+                                                     rdfs:label "Synonym"@en-gb .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#4_TaxType
+<https://ontology.gov.uk/ContentSchemaTax#4_TaxType> rdf:type owl:Class ;
+                                                     owl:equivalentClass [ owl:intersectionOf ( skos:Concept
+                                                                                                [ rdf:type owl:Restriction ;
+                                                                                                  owl:onProperty skos:inScheme ;
+                                                                                                  owl:hasValue <https://ontology.gov.uk/TaxonomyTaxType#TaxType>
+                                                                                                ]
+                                                                                              ) ;
+                                                                           rdf:type owl:Class
+                                                                         ] ;
+                                                     rdfs:subClassOf :Tax ,
+                                                                     [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty :hasTaxType ;
+                                                                       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                       owl:onClass <https://ontology.gov.uk/ContentSchemaTax#4_TaxType>
+                                                                     ] .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#5_Description
+<https://ontology.gov.uk/ContentSchemaTax#5_Description> rdf:type owl:Class ;
+                                                         rdfs:subClassOf :Tax ;
+                                                         rdfs:label "Description"@en-gb .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#6_LeadOrganisation
+<https://ontology.gov.uk/ContentSchemaTax#6_LeadOrganisation> rdf:type owl:Class ;
+                                                              owl:equivalentClass [ owl:intersectionOf ( skos:Concept
+                                                                                                         [ rdf:type owl:Restriction ;
+                                                                                                           owl:onProperty skos:inScheme ;
+                                                                                                           owl:hasValue <https://ontology.gov.uk/TaxonomyLeadOrganisations#LeadOrganisations>
+                                                                                                         ]
+                                                                                                       ) ;
+                                                                                    rdf:type owl:Class
+                                                                                  ] ;
+                                                              rdfs:subClassOf :Tax ,
+                                                                              [ rdf:type owl:Restriction ;
+                                                                                owl:onProperty :hasLeadOrganisationType ;
+                                                                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                                                owl:onClass <https://ontology.gov.uk/ContentSchemaTax#6_LeadOrganisation>
+                                                                              ] ;
+                                                              rdfs:label "Lead Organisation"@en-gb .
+
+
+###  https://ontology.gov.uk/ContentSchemaTax#7_InstructionToPublishers
+<https://ontology.gov.uk/ContentSchemaTax#7_InstructionToPublishers> rdf:type owl:Class ;
+                                                                     rdfs:subClassOf :Tax ;
+                                                                     rdfs:label "Instructions to publishers"@en-gb .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://ontology.gov.uk/TaxonomyLeadOrganisations#LeadOrganisations
+<https://ontology.gov.uk/TaxonomyLeadOrganisations#LeadOrganisations> rdf:type owl:NamedIndividual .
+
+
+###  https://ontology.gov.uk/TaxonomyTaxType#TaxType
+<https://ontology.gov.uk/TaxonomyTaxType#TaxType> rdf:type owl:NamedIndividual .
 
 
 [ owl:maxQualifiedCardinality "165"^^xsd:nonNegativeInteger
 ] .
 
+[ owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger
+ ] .
+
+[ owl:maxQualifiedCardinality "165"^^xsd:nonNegativeInteger
+ ] .
+
+[ owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger
+ ] .
+
+[ owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger
+ ] .
+
 [ owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger
  ] .
 
@@ -124,19 +202,7 @@ owl:minQualifiedCardinality rdf:type owl:AnnotationProperty .
 [ owl:maxQualifiedCardinality "165"^^xsd:nonNegativeInteger
  ] .
 
-[ owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger
- ] .
-
-[ owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger
- ] .
-
 [ owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger
- ] .
-
-[ owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger
- ] .
-
-[ owl:maxQualifiedCardinality "165"^^xsd:nonNegativeInteger
  ] .
 
 [ owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger
