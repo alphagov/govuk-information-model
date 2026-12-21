@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+	<uri name="https://ontology.gov.uk" uri="GOVUKOntology.ttl"/>
+	<uri name="https://ontology.gov.uk" uri="Core.ttl"/>
+	<uri name="https://ontology.gov.uk/ContentSchemaTax" uri="ContentSchema/ContentSchemaTax.ttl"/>
+	<uri name="https://ontology.gov.uk/DomainDriving" uri="Domain/DomainDriving.ttl"/>
+	<uri name="https://ontology.gov.uk/DomainTax" uri="Domain/DomainTax.ttl"/>
+	<uri name="https://ontology.gov.uk/DomainVisas" uri="Domain/DomainVisas.ttl"/>
+	<uri name="https://ontology.gov.uk/TaxonomyLeadOrganisations" uri="Taxonomy/TaxonomyLeadOrganisation.ttl"/>
+	<uri name="https://ontology.gov.uk/TaxonomyTaxType" uri="Taxonomy/TaxonomyTaxType.ttl"/>
+</catalog>
